@@ -17,3 +17,6 @@ solves/**/*.tar.gz
 *.exe
 __pycache__/
 *.pyc
+
+# 含密钥的 MCP 配置（token 明文，禁止入库）
+.mcp.json
