@@ -12,6 +12,8 @@
 
 ## 解题者分派 prompt 模板（自包含，冷启动可用）
 
+> 完整按题型细化的模板 + 角度切分 + 手法库注入方式见 [`solver-templates.md`](solver-templates.md)。下面是通用版速览。
+
 ```
 你是 CTF {题型} 解题 agent。目标：拿到 flag，或明确阻塞点。
 

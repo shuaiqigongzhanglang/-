@@ -54,5 +54,5 @@ bash scripts/scan_challenges.sh /path/to/challenges
 - [x] 把手 `seed-patterns.md` 拆分成 `pwn/ web/ rev/ crypto/ misc/` 各 SKILL.md，并补「完成定义」
 - [x] 拉题脚本扩展（scan_challenges.py：魔数识别 + 题型分类 + 多文件题分组 + 清单输出）
 - [ ] 拉题脚本接入编排者（TaskList）
-- [ ] 解题 Agent 分派模板（含手法库注入）
+- [x] 解题 Agent 分派模板（agents/solver-templates.md：按题型细化 + 手法库注入）
 - [ ] 归档 Agent（WP + 手法库回写）
