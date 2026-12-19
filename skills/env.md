@@ -28,6 +28,11 @@ description: CTF 通用环境坑（跨题型）。远程连接(SSL/nc)、DNS/代
   ctx.verify_mode = ssl.CERT_NONE
   s = ctx.wrap_socket(socket.create_connection((真实IP, 9997)), server_hostname=域名)  # 设 SNI
   ```
+- **Kali 网络全断（`Network is unreachable` / DNS `Temporary failure`）**：Kali 路由/DNS 双断时，**别再用 Kali 打远程**，直接从宿主机（Windows）跑 Python 标准库 `ssl+socket` 连真实 IP 打靶。宿主机拿真实 IP：`curl -s "https://dns.google/resolve?name=<域>&type=A"`。
+- **CTF2/wetolink 靶机同 IP 靠 SNI 分流**：同一批环境的 `*.env.ctf2.wetolink.com` 域名都解析到**同一个 IP**（如 117.21.200.176），靠 TLS SNI 区分容器；直连时 `server_hostname=域名` 必须填对。
+- **宿主机 SSL socket 读泄漏用逐字节 recv**：宿主机标准库写 exploit 时，`recv(4096)` 会一次读走后续数据导致 `recvuntil`/`recvn` 读空；改用 `recv(1)` 逐字节读（数据量小，几十字节，性能无影响）。
+- **宿主机 SSL socket 打靶别用 `shutdown(SHUT_WR)`**：TLS 下 `shutdown(SHUT_WR)` 发 close_notify 会过早关闭连接，导致 shell 输出（flag）没返回就断；改用「sendall payload → sleep(≥1s) → sendall 命令 → 超时 recv」分步收发，拿 shell 后多发 0.5~1.5s 再送命令。
+- **Kali 网络断但要跑 pwntools/Ret2dlresolve 时用宿主机 TCP relay**：Kali DNS+路由双断（`Network unreachable`），但 Kali 能 ping 通宿主机 `192.168.110.1`（VMware host-only 网关）。解法：宿主机跑纯 TCP 转发（`监听 0.0.0.0:10000 → 转发 117.21.200.176:9997`，不做 TLS），Kali 里 `remote('192.168.110.1', 10000, ssl=True, sni='远程host')` 让 TLS 握手穿透隧道、SNI 保持正确。适合「必须用 Kali 侧工具（Ret2dlresolvePayload/asm）但 Kali 无网」的场景。
 
 ## 2. 远程 shell 环境
 
@@ -42,6 +47,7 @@ description: CTF 通用环境坑（跨题型）。远程连接(SSL/nc)、DNS/代
 - **pwntools `asm()` 报「Could not find 'as'」**：宿主机缺 binutils，用 keystone 汇编。
 - **vmrun CopyFile 源路径用 D: 报「未找到」**：源路径必须用 C: 盘形式。
 - **IDA imports 地址 ≠ 真实 GOT 槽**：新 GOT 布局下，真实 GOT 槽 = `readelf -r` 里 `R_X86_64_JUMP_SLOT` 的 offset，不是 IDA 里那批伪 thunk 地址。
+- **kali-run.sh「上传脚本失败」**：`vmrun list` 显示 VM 在跑但 CopyFileFromHostToGuest 报 `The VMware Tools are not running` → 进 Kali guest 执行 `sudo systemctl restart open-vm-tools`（或 `sudo vmtoolsd`），重启后再用 vmrun。别误判成 VMX/密码错。
 
 ## 4. 完成定义
 

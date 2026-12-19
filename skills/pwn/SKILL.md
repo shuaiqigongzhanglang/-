@@ -83,6 +83,16 @@ sl(flat({0x48: rop.chain()})); io.interactive()
 - **一次性服务**：连接断开状态重置，脚本要一次跑通。
 - **flag 位置**：有 shell 先 `cat /flag* /home/*/flag*; env | grep -i flag`；远程 `/dev/null` 常不可写，别用 `2>/dev/null`。
 - **flag 前缀**：看平台（flag{ / DASCTF{ / CTF2{ / NSSCTF{ / SYC{ ...），别死磕 flag{。
+- **libc 2.23 偏移**：`libc6_2.23-0ubuntu11.3_amd64` 的 `puts=0x6f6a0`（**不是常见的 0x6f690**，puts 页内是 0x6a0）、`system=0x453a0`、`str_bin_sh=0x18ce57`。判 libc 版本：泄漏 puts 后按低 12 位查 libc.rip（`POST /api/find`，body `{"symbols":{"puts":"6a0"}}`，**必须带 User-Agent 否则空响应**）。
+- **ret2text 跳过 push rbp**：后门是 `push rbp; ...; system("/bin/sh")` 时，直接 ret 到入口会因 `push rbp` 使 `call system` 前 `rsp%16==8`，glibc `movaps` 崩；ret 到入口+1（跳过 `push rbp`）保持 `rsp%16==0`。
+- **ROP 空间不够塞 ret 时，ret 到 `call system` 指令**：栈溢出只够 3 个 qword（`pop rdi;ret` + `arg` + `system`），直接 ret 到 `system@plt` 时进入点 `rsp%16==0` 会 `movaps` 崩，又没空间塞对齐 ret。解法：ret 到某个已有 `call system` 指令（如程序里本来就有的 `system("/bin/date")` 函数体内的 `call _system`），让真正的 `call` 压入返回地址，进入 system 时 `rsp%16==8`（符合 ABI），免去对齐 ret。final2 即此手法（ret 到 0x4006f4 `call _system`）。
+- **命令注入型 pwn**：程序 `system(sprintf("echo \"%s\"", 输入))` 直接把输入拼进命令时，用 `"; sh #\x00` 闭合引号 + 分号注入 `/bin/sh` + `#` 注释尾引号。别只盯内存破坏，`system` 调用点就是注入面。
+- **栈变量覆盖**：`read` 越界覆盖相邻栈变量（随机 `gift`/`key` 判定变量）时，算变量到缓冲的偏移，覆盖成已知值再配合输入绕过比较，无需打返回地址。
+- **token 后门**：`scanf("%s")` 读全局缓冲 + `strlen/strcmp` 校验 token 通过后直接 `system("/bin/sh")`，构造满足长度/前后缀的 token 即可，无溢出。
+- **vm 保护题（vmcode 逆向）**：附件是「解释器 ELF + vmcode 字节码」时，先还原 vm 指令集（opcode 分发、寄存器/栈布局、syscall 原语），再反汇编 vmcode 找逻辑漏洞（vm 栈溢出/越界读写）。利用点常在 vm 自身的 syscall 原语——如 opcode `syscall(sysno, code+r0, r1, r2)` 把 r0 当 `code_base+r0` 指针、r1/r2 直接传（可设 NULL argv/envp），直接 `execve("/bin/sh")`，无需 host 泄漏/libc。
+- **ret2shellcode 用 push-free shellcode**：`jmp rsp` 后 rsp 紧贴 shellcode，push 型 shellcode 下压栈会写穿自己的尾部（自覆盖 SIGILL）；改用 push-free + `lea rdi,[rsp-imm]` 引用预置在缓冲里的字符串。
+- **扫描器/题面保护标注可能错**：`checksec` 实测为准——jmp_where 题面写 NX 开但实测 `GNU_STACK=RWE`（栈可执行），才有 ret2shellcode 路线。
+- **无泄漏函数时用 ret2dlresolve**：导入表只有 `read/scanf`（无 `puts/write/printf`）无法泄漏 libc，用 `Ret2dlresolvePayload(elf, symbol='system', args=['/bin/sh'])` 走 `_dl_runtime_resolve`，**libc 版本无关**（远程 2.23/本地 2.43 都通）。坑：`_dl_fixup` 需要链**下方**有可写栈，dlresolve 数据别放 .bss 低位（会撞 RELRO 只读边界），先 `leave;ret` pivot 到高位 .bss（如 0x804a900）留 ~2KB。
 
 ## 4. 完成定义
 
