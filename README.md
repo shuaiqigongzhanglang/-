@@ -9,17 +9,29 @@
 ```
 ctf-agents/
 ├── README.md               # 本文件
+├── CLAUDE.md               # 项目指令（开工流程、分派红线、记忆约定）
+├── .gitignore              # 排除二进制/IDA 中间产物
+├── .claude/skills/ctf-orchestrate/SKILL.md  # 「开工」入口技能
 ├── docs/
 │   ├── architecture.md     # 系统架构：角色、分派、预算、证据分级
 │   └── prtseek-takeaways.md# 参照项目审计的可取之处
 ├── skills/                 # 手法库（解题 Agent 冷启动的知识注入源）
 │   ├── README.md           # 技能文件格式规范
-│   ├── seed-patterns.md    # 从既有 patterns.md 迁入的种子（待拆分为 pwn/web/rev/...）
-│   └── pwn/SKILL.md        # 示例：pwn 手法库（含「完成定义」）
-├── agents/                 # Agent 角色定义
-│   └── README.md           # 四个角色的职责与协作
+│   ├── env.md              # 通用环境坑（跨题型：SSL/DNS/flag前缀/busybox）
+│   ├── seed-patterns.md    # 从旧 patterns.md 迁入的原始手法库
+│   ├── pwn/SKILL.md        # 题型：二进制利用
+│   ├── web/SKILL.md        # 题型：Web
+│   ├── rev/SKILL.md        # 题型：逆向
+│   ├── crypto/SKILL.md     # 题型：密码学
+│   └── misc/SKILL.md       # 题型：杂项/取证
+├── agents/                 # Agent 角色定义 + 分派/归档模板
+│   ├── README.md           # 四角色职责与协作
+│   ├── solver-templates.md # 解题者分派 prompt 模板（按题型）
+│   ├── writeup-template.md # WRITEUP 结构 + 目录规范
+│   └── archiver-template.md# 归档者 prompt + 坑回写规则
+├── solves/                 # 已解题目归档（solves/<题名>/WRITEUP + exp + flag）
 └── scripts/
-    └── scan_challenges.sh  # 拉题：扫描本地目录，识别二进制/附件并产出清单
+    └── scan_challenges.py  # 拉题：扫描目录、题型分类、多文件分组、清单输出
 ```
 
 ## 核心设计（一句话）
@@ -53,6 +65,8 @@ bash scripts/scan_challenges.sh /path/to/challenges
 - [x] 迁入既有手法库（patterns.md → skills/seed-patterns.md）
 - [x] 把手 `seed-patterns.md` 拆分成 `pwn/ web/ rev/ crypto/ misc/` 各 SKILL.md，并补「完成定义」
 - [x] 拉题脚本扩展（scan_challenges.py：魔数识别 + 题型分类 + 多文件题分组 + 清单输出）
-- [ ] 拉题脚本接入编排者（TaskList）
+- [x] 编排流程文档化（ctf-orchestrate：逐步含 TaskCreate/Agent 工具调用）
 - [x] 解题 Agent 分派模板（agents/solver-templates.md：按题型细化 + 手法库注入）
 - [x] 归档 Agent（agents/writeup-template.md + archiver-template.md：WP 结构 + 坑回写循环）
+- [x] 一致性修复：目录统一 `solves/`、`.gitignore`、`skills/env.md`（通用环境坑）
+- [ ] 编排闭环实测（用一道新题端到端跑一遍：扫描→分派→解题→归档）

@@ -1,0 +1,19 @@
+# 逆向/IDA 中间产物（可再生，不进 git）
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# 题目原始二进制附件（solves/ 归档只留 WRITEUP + exp + flag）
+solves/**/chall
+solves/**/*.zip
+solves/**/*.7z
+solves/**/*.tar
+solves/**/*.tar.gz
+
+# 通用
+*.exe
+__pycache__/
+*.pyc

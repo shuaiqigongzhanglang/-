@@ -7,12 +7,13 @@
 ```
 skills/
 ├── README.md            # 本规范
+├── env.md               # 通用环境坑（跨题型：SSL/DNS/flag前缀/busybox/工具）
 ├── seed-patterns.md     # 从旧 patterns.md 迁入的原始手法库（待拆分）
 ├── pwn/SKILL.md         # 题型：二进制利用
-├── web/SKILL.md         # 题型：Web（待建）
-├── rev/SKILL.md         # 题型：逆向（待建）
-├── crypto/SKILL.md      # 题型：密码学（待建）
-└── misc/SKILL.md        # 题型：杂项/取证（待建）
+├── web/SKILL.md         # 题型：Web
+├── rev/SKILL.md         # 题型：逆向
+├── crypto/SKILL.md      # 题型：密码学
+└── misc/SKILL.md        # 题型：杂项/取证
 ```
 
 ## SKILL.md 固定四段结构

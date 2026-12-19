@@ -11,7 +11,7 @@
 1. **拉题**：`python scripts/scan_challenges.py <题目目录>` 扫描识别附件（ELF/PE/zip）与保护。
 2. **分解**：判题型（web/pwn/rev/crypto/misc），按「角度」拆子任务，建任务清单。
 3. **分派解题**：每个角度一个 solver（后台 Agent 并行，并发 3–5），注入对应 `skills/<题型>/SKILL.md` 手法库 + 工具路由 + flag 格式 + 已知坑。
-4. **归档**：拿到 flag 后写 `WRITEUP.md + exp/ + flag.txt`，并把新坑回写手法库「关键坑」。
+4. **归档**：拿到 flag 后在 `solves/<题名>/` 写 `WRITEUP.md + exp/ + flag.txt`，并把新坑回写（环境坑 → `skills/env.md`，手法坑 → `skills/<题型>/SKILL.md` 的「关键坑」段）。
 
 ## 手法库（知识注入源）
 
