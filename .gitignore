@@ -20,3 +20,6 @@ __pycache__/
 
 # 含密钥的 MCP 配置（token 明文，禁止入库）
 .mcp.json
+
+# 题目工作区（原始二进制/附件/IDA/临时文件，只留本地不入库）
+challenges/
