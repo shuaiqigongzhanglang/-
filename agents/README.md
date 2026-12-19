@@ -31,6 +31,10 @@
   - 没拿到：返回「已排除清单 + 剩余假设 + 需要的外部条件」
 ```
 
+## 归档者模板
+
+> 交付物结构与坑回写流程见 [`writeup-template.md`](writeup-template.md) 和 [`archiver-template.md`](archiver-template.md)。核心是「坑回写」：解完一题 → 把新坑沉淀进 `skills/{题型}/SKILL.md` 的「关键坑」段 → 下一题冷启动自动带上，形成手法库正循环。
+
 ## 协作约定
 
 1. **分派给不同角度**，不复制同一路线（见 `docs/architecture.md` 第 2 节）。
