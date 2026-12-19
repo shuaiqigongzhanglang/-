@@ -30,5 +30,5 @@ CTF2{e6b39c3b-2899-4e54-adaf-92d78df3657f}
 
 ## 复现
 ```bash
-python challenges/jmp_where/remote_host.py
+python solves/jmp_where/exp/remote_host.py
 ```

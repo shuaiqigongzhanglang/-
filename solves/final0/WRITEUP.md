@@ -29,5 +29,5 @@ CTF2{3efb51ec-539e-4ca7-a60c-6a0fa0ff235f}
 
 ## 复现
 ```bash
-python challenges/final0/remote_host.py
+python solves/final0/exp/remote_host.py
 ```

@@ -31,5 +31,5 @@ CTF2{b0126162-c74d-4541-8204-e0871406c9a6}
 
 ## 复现
 ```bash
-python challenges/babystack/remote_host.py
+python solves/babystack/exp/remote_host.py
 ```

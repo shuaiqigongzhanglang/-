@@ -31,6 +31,6 @@ CTF2{cd3c3ef7-5af5-40de-afc0-7a0e6e09f527}
 ## 复现
 Kali 网络断时走宿主机 TCP relay：
 ```bash
-# 宿主机：python challenges/Babyret/relay.py 10000  (转发 117.21.200.176:9997)
-# Kali：bash ~/kali-run.sh challenges/Babyret/exp_kali.sh
+# 宿主机：python solves/Babyret/exp/relay.py 10000  (转发 117.21.200.176:9997)
+# Kali：bash ~/kali-run.sh solves/Babyret/exp/exp_kali.sh
 ```

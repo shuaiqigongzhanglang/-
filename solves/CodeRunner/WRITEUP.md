@@ -34,5 +34,5 @@ CTF2{7121f3ad-c8d0-42b5-94e4-ce25c13c5169}
 
 ## 复现
 ```bash
-python challenges/CodeRunner/remote_host.py
+python solves/CodeRunner/exp/remote_host.py
 ```

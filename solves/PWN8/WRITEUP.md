@@ -35,5 +35,5 @@ CTF2{1f006e3b-21fc-473b-b8ff-6ecc9755cf04}
 
 ## 复现
 ```bash
-python challenges/PWN8/remote_host.py
+python solves/PWN8/exp/remote_host.py
 ```

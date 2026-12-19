@@ -27,5 +27,5 @@ CTF2{5e0f4560-9d08-4415-8483-b69060d61716}
 
 ## 复现
 ```bash
-python challenges/PWN4/remote_host.py
+python solves/PWN4/exp/remote_host.py
 ```

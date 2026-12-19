@@ -36,5 +36,5 @@ CTF2{9e78b4d0-bcec-4435-8f11-4940723b01c6}
 
 ## 复现
 ```bash
-python challenges/mvmp/remote_host.py
+python solves/mvmp/exp/remote_host.py
 ```

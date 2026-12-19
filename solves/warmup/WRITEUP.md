@@ -33,6 +33,6 @@ CTF2{46df77c7-9be8-4aa7-9d8b-611b7dcb3984}
 
 ## 复现
 ```bash
-python challenges/warmup/remote_host.py
+python solves/warmup/exp/remote_host.py
 ```
 （宿主机标准库 ssl+socket 直连，见 `skills/env.md` 网络坑）
