@@ -40,6 +40,7 @@ description: CTF 通用环境坑（跨题型）。远程连接(SSL/nc)、DNS/代
 - **flag 前缀看平台**：`flag{` / `DASCTF{` / `CTF2{` / `NSSCTF{` / `SYC{` / `MYCTF{` ...，别死磕 `flag{`。
 - **flag 位置**：`/flag`、`/flag.txt`、环境变量 `FLAG`、`/proc/1/environ`、数据库 `flag` 表。拿到 shell 三处一起看。
 - **假 flag 干扰**：`env` 里可能埋 `FLAG=not_flag` 之类占位，别被骗；以实际能读到的 flag 文件为准。
+- **CTF2 平台的 flag 文件可能无换行**：迁移题（尤其 DiceCTF 原题）的 `flag-*.txt` 末尾常**没有 `\n`**（`echo -n` 生成）。GNU readline 的 `read_history`/`read_history_file` 用 `fgets` 逐行读，最后一行无换行会被丢弃（`get_current_history_length`=0）。原题 writeup 用 readline 读 flag 的方案，在 CTF2 上会读入空——解 Python jail 时别默认 flag 有换行，优先用不依赖换行的读法（os.read 已开 fd / UAF 清 audit hook）。
 
 ## 3. 工具环境
 

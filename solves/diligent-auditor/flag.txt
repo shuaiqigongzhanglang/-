@@ -1,0 +1,4 @@
+（未获取真实 flag）
+
+本地复现（fake flag）：CTF2{fake_flag_for_testing}
+远程 flag 文件名已泄：/srv/app/flag-e639626913ad08d1.txt（内容无换行，readline 读入空）

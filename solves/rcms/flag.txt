@@ -1,0 +1,4 @@
+（未获取真实 flag）
+
+远程 libc 已确认为 glibc 2.27（非 solver 假设的 2.23），利用链重写未完成。
+已确认偏移：__malloc_hook=0x3ebc30，unsorted bin 泄漏=0x3ebca0，heap_base=chunk0_data-0x2a0，gift=PIE+0xfd8。
