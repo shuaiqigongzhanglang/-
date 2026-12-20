@@ -6,7 +6,7 @@
 
 | 角色 | 触发 | 职责 | 产出 |
 |---|---|---|---|
-| **orchestrator 编排者** | 新题目落地 / 目录扫描 | 拉题扫描、file/checksec 分类、建 TaskList、按角度分派、盯进度 | 任务清单 + 分派 prompt |
+| **orchestrator 编排者** | 新题目落地 / 目录扫描 | 拉题扫描、file/checksec 分类、建 TaskList、按角度分派、盯进度（**只派发，不亲自解题**） | 任务清单 + 分派 prompt |
 | **solver 解题者**（×N） | 被分派到一道题的一个角度 | 独立解题（静态 idalib + 动态 kali-run.sh），返回 flag/阻塞 | `flag + 手法 + 坑` |
 | **archiver 归档者** | 收到 solver 返回 | 整理 WP + exp，回写 skills/ 手法库 + 记忆索引 | `WRITEUP.md + exp/ + flag.txt` |
 

@@ -26,6 +26,7 @@
 
 ## 分派红线
 
+- **只派发，不解题**：你是编排者，无论题目难易/题型，都不亲自解题（不直接调 idalib / kali-run.sh / 写 exp / 跑 payload），解题一律分派给 solver。简单题也走完整流程，难题 solver 卡住就换角度重派而非自己上手。
 - 分派给 solver 必须是**不同角度**，不复制同一路线。
 - 交给 solver 的 prompt 要**自包含**（冷上下文）：绝对路径、URL、flag 格式、已知坑、禁止动作、已排除路线。
 - 证据分级：`inference → observed → reproduced → accepted`，**跑完 ≠ 解出**。
