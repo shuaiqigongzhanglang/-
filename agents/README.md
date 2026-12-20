@@ -42,6 +42,6 @@
 3. **并发数 3–5**：Kali 只有一台 VM，并发跑 gdb/pwntools 会争资源。
 4. **停滞换维度**：连续三次结束检查无新证据 → 换（源码/运行时/协议/密码学/旁路），而非重复同一 payload。
 
-## 待接入
+## 已落地
 
-当前阶段先用主会话直接解（手动走这条流程），再逐步把 solver/archiver 落到 `Agent` 工具的后台并行 + TaskList 自动分派。
+solver / archiver 已落地为：`scripts/gen_prompt.py` 生成自包含 prompt（`solver` / `archiver` 子命令）+ `ctf-orchestrate` skill 驱动 `Agent` 工具后台并行 spawn + `TaskCreate/TaskUpdate` 状态机。编排闭环见 `.claude/skills/ctf-orchestrate/SKILL.md`。

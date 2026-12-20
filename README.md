@@ -44,6 +44,8 @@ ctf-agents/
         └──────── 归档者(archiver) 回写手法库 ◀─────┘（flag + 手法 + 坑）
 ```
 
+> **spawn / 收编 / 归档已落地**：`scripts/gen_prompt.py` 生成自包含 prompt，`ctf-orchestrate` skill 驱动 `Agent` 工具并行 spawn，收编按正则提 flag 判 `accepted` / 阻塞。编排闭环见 `.claude/skills/ctf-orchestrate/SKILL.md`。
+
 三个决定成败的机制（详见 `docs/architecture.md`）：
 
 1. **分派「不同角度」而非复制**：同一题派多个 solver，每个拿不同攻击面（如 pwn 拆「栈/堆/格式化/沙箱」）。
@@ -53,10 +55,15 @@ ctf-agents/
 ## 快速开始
 
 ```bash
-# 拉题：扫描一个题目目录，产出清单
-bash scripts/scan_challenges.sh /path/to/challenges
+# 拉题：扫描一个题目目录，产出清单（含题型/保护/目标文件）
+python scripts/scan_challenges.py /path/to/challenges --json
 
-# 手工跑一道（当前阶段，先用主会话直接解，再逐步接入 Agent 分派）
+# 生成一道题一个角度的自包含 solver prompt（编排者贴进 Agent 工具 spawn）
+python scripts/gen_prompt.py solver --name <题名> --category <题型> \
+  --angle <角度> --target <目标绝对路径或 URL>
+
+# 触发编排闭环（拉题→分解→并行解题→归档）
+#   在 Claude Code 会话里输入 /ctf-orchestrate，或直接说「开工」
 ```
 
 ## 状态
@@ -69,4 +76,5 @@ bash scripts/scan_challenges.sh /path/to/challenges
 - [x] 解题 Agent 分派模板（agents/solver-templates.md：按题型细化 + 手法库注入）
 - [x] 归档 Agent（agents/writeup-template.md + archiver-template.md：WP 结构 + 坑回写循环）
 - [x] 一致性修复：目录统一 `solves/`、`.gitignore`、`skills/env.md`（通用环境坑）
-- [ ] 编排闭环实测（用一道新题端到端跑一遍：扫描→分派→解题→归档）
+- [x] 编排闭环落地（`scripts/gen_prompt.py` 生成自包含 prompt + `ctf-orchestrate` 可执行闭环 + 收编/归档判定）
+- [ ] 端到端实测（用一道新题真跑一遍：扫描→分派→解题→归档）
