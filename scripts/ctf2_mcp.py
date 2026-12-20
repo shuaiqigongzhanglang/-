@@ -11,6 +11,7 @@ CTF2 的 MCP 端点走 HTTP (JSON-RPC 2.0 / streamable-http)，本脚本用标�
     python ctf2_mcp.py challenges <ground_id> [--limit N]
     python ctf2_mcp.py challenge <ground_id> <challenge_id>      # 详情 + 附件 URL
     python ctf2_mcp.py next [--category pwn] [--limit 5]
+    python ctf2_mcp.py submit <ground_id> <challenge_id> <flag> [--sub-flag-id ID]
 
 token 从 ctf-agents/.mcp.json 读取（已 gitignore）。
 """
@@ -126,7 +127,33 @@ def cmd_next(category=None, limit=5):
         print(f"{c.get('id')}  {c.get('name')}  | {c.get('category')} | {c.get('difficulty')} | {c.get('source')}")
 
 
+def cmd_submit(ground_id, challenge_id, flag, sub_flag_id=None):
+    """提交 flag 到平台验证，把「observed」推进到「accepted」。"""
+    args = {
+        "practice_ground_id": ground_id,
+        "challenge_id": challenge_id,
+        "flag": flag,
+        "confirmation": True,
+    }
+    if sub_flag_id:
+        args["sub_flag_id"] = sub_flag_id
+    d = call_tool("ctf2_submit_flag", args)
+    # 打印结构化返回，并在末尾给一个判定提示，便于编排者一眼看是否 accepted
+    print(json.dumps(d, ensure_ascii=False, indent=2))
+    if isinstance(d, dict):
+        for k in ("accepted", "correct", "solved", "success", "status", "error", "message"):
+            if k in d:
+                print(f"[judge] {k} = {d[k]}")
+                break
+
+
 if __name__ == "__main__":
+    # Windows GBK 控制台下，把 stdout 切成 UTF-8，中文（agent 名/题名）才能被编排者正确读到
+    try:
+        if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
+            sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     a = sys.argv[1:]
     if not a or a[0] == "whoami":
         cmd_whoami()
@@ -144,5 +171,10 @@ if __name__ == "__main__":
         if "--limit" in a:
             lim = int(a[a.index("--limit") + 1])
         cmd_next(cat, lim)
+    elif a[0] == "submit" and len(a) >= 4:
+        sub_flag_id = None
+        if "--sub-flag-id" in a:
+            sub_flag_id = a[a.index("--sub-flag-id") + 1]
+        cmd_submit(a[1], a[2], a[3], sub_flag_id)
     else:
         print(__doc__)

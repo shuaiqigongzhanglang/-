@@ -37,13 +37,13 @@
 
 ## 按题型的配置
 
-| 题型 | 注入 skill | 分派角度（同题多 solver 各取一个） | 工具强调 |
+| 题型 | 注入 skill | 分派角度（同题多 solver 各取一个，措辞与 `gen_prompt.py` 一致） | 工具强调 |
 |---|---|---|---|
-| pwn | `skills/pwn/SKILL.md` | ①栈/ROP ②堆 ③格式化/整数 ④沙箱/seccomp | kali-run.sh（gdb/pwntools/ROPgadget） |
-| rev | `skills/rev/SKILL.md` | ①静态定位 ②动态跟输入 ③字节码VM ④反调试 | idalib + kali（ltrace/strace） |
-| web | `skills/web/SKILL.md` | ①鉴权/越权 ②注入面 ③文件类 ④客户端/JWT | kali（curl/ffuf/sqlmap） |
-| crypto | `skills/crypto/SKILL.md` | ①数论/RSA ②格攻击 ③分组/流 ④签名/随机数 | python + 已装库 |
-| misc | `skills/misc/SKILL.md` | ①隐写 ②流量 ③内存 ④压缩包 | kali（binwalk/zsteg/tshark/volatility） |
+| pwn | `skills/pwn/SKILL.md` | ①栈与ROP ②堆 ③格式化/整数 ④沙箱/seccomp | kali-run.sh（gdb/pwntools/ROPgadget） |
+| rev | `skills/rev/SKILL.md` | ①静态定位关键函数 ②动态跟踪输入变换 ③字节码VM/自写算法 ④反调试/加壳 | idalib + kali（ltrace/strace） |
+| web | `skills/web/SKILL.md` | ①鉴权/越权 ②注入面(SQLi/SSTI/RCE) ③文件类(上传/包含/反序列化) ④客户端/JWT/加密实现 | kali（curl/ffuf/sqlmap） |
+| crypto | `skills/crypto/SKILL.md` | ①数论/RSA ②格攻击 ③分组/流密码 ④签名/随机数 | python + 已装库 |
+| misc | `skills/misc/SKILL.md` | ①隐写 ②流量分析 ③内存/镜像 ④压缩包/杂项 | kali（binwalk/zsteg/tshark/volatility） |
 
 ## 编排者分派步骤
 

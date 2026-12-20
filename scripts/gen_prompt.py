@@ -113,6 +113,7 @@ SOLVER_TEMPLATE = """你是 CTF {category} 解题 agent。目标：拿到 flag�
 
 【完成定义】
 - 拿到 flag：返回 flag 原文 + 完整获取链 + exp 脚本路径。
+  - 交叉验证 flag 来源：/flag、/flag.txt、环境变量 FLAG、/proc/1/environ 多处一起看；排除占位假 flag（如 flag{{flag_test}}、flag{{test}}、not_flag、placeholder）；确认前缀符合题面/平台预期。
 - 没拿到：返回「已排除清单 + 剩余假设 + 需要的外部条件」。未拿到 flag 本身不算阻塞。
 """
 

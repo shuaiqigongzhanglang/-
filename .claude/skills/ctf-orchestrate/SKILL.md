@@ -35,12 +35,12 @@ python scripts/scan_challenges.py <题目目录> --json
    ```
 2. 把上一步 stdout 原样作为 `prompt`，用 `Agent` 工具 spawn（`subagent_type=general-purpose`，`run_in_background: true`，并发 3–5）。
 
-角度切分（同题多 solver 各取一个，**不复制同一路线**）：
-- web：①鉴权/越权 ②注入面 ③文件类 ④客户端/JWT
+角度切分（同题多 solver 各取一个，**不复制同一路线**；措辞与 `gen_prompt.py angles` 一致）：
+- web：①鉴权/越权 ②注入面(SQLi/SSTI/RCE) ③文件类(上传/包含/反序列化) ④客户端/JWT/加密实现
 - pwn：①栈与ROP ②堆 ③格式化/整数 ④沙箱/seccomp
-- rev：①静态定位 ②动态跟输入 ③字节码VM ④反调试
-- crypto：①数论/RSA ②格攻击 ③分组/流 ④签名/随机数
-- misc：①隐写 ②流量 ③内存 ④压缩包
+- rev：①静态定位关键函数 ②动态跟踪输入变换 ③字节码VM/自写算法 ④反调试/加壳
+- crypto：①数论/RSA ②格攻击 ③分组/流密码 ④签名/随机数
+- misc：①隐写 ②流量分析 ③内存/镜像 ④压缩包/杂项
 
 ### 第 4 步 收结果（判定 flag / 阻塞）
 
@@ -50,10 +50,27 @@ python scripts/scan_challenges.py <题目目录> --json
 (flag\{[^}]+\}|DASCTF\{[^}]+\}|CTF2\{[^}]+\}|NSSCTF\{[^}]+\}|SYC\{[^}]+\}|MYCTF\{[^}]+\})
 ```
 
-- **命中** → 判 `accepted`，转第 5 步归档。
+- **命中 → 先过滤假 flag 再判 `accepted`**：
+  - 排除占位假 flag（内容含 `flag_test` / `flag{test}` / `not_flag` / `placeholder` / `example`）；
+  - 核对前缀符合平台预期（CTF2 靶机应是 `CTF2{...}`，拿到 `flag{...}` 要警惕是占位）；
+  - 通过 → 有提交接口的平台先提交验证（见第 5.5 步），否则转第 5 步归档。
 - **未命中** → 记「已排除清单 + 剩余假设 + 需要的外部条件」到该题 TaskList；换角度重派，或连续三次无新证据 → 换维度（源码/运行时/协议/密码学/旁路）而非重复同一 payload。
 
-证据分级：`inference → observed → reproduced → accepted`，**跑完 ≠ 解出**。
+证据分级：`inference → observed → reproduced → accepted`，**跑完 ≠ 解出**。正则命中只是 `observed`，平台提交通过才是 `accepted`。
+
+### 第 5.5 步 平台提交验证（accepted）
+
+CTF2 靶机拿到 flag 后，先提交平台验证，确认 `accepted` 再归档：
+
+```bash
+python scripts/ctf2_mcp.py submit <practice_ground_id> <challenge_id> <flag> [--sub-flag-id <id>]
+```
+
+- 返回 `correct/accepted/solved=true` → 确认 `accepted`，转第 5 步归档。
+- 返回失败/错误 → flag 可能仍是假 flag（占位），回到第 4 步换来源再查（环境变量 `FLAG` / 其他文件）。
+- 带容器的题要 `requires_running_target_for_submit=true` 时，先 `ctf2_start_challenge_environment` 再提交。
+
+> 本地目录题（`challenges/` 拉下来的、非平台实时靶机）没有提交接口，跳过此步直接归档。
 
 ### 第 5 步 归档 + 回写（必做）
 
